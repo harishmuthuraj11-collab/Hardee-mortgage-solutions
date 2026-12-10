@@ -1,0 +1,91 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    { "source": "/about", "destination": "/about-us/", "permanent": true },
+    { "source": "/about/", "destination": "/about-us/", "permanent": true },
+    { "source": "/contact", "destination": "/contact-us/", "permanent": true },
+    { "source": "/contact/", "destination": "/contact-us/", "permanent": true },
+    { "source": "/services", "destination": "/home-loans/", "permanent": true },
+    { "source": "/services/", "destination": "/home-loans/", "permanent": true },
+    { "source": "/service/home-loan", "destination": "/home-loans/", "permanent": true },
+    { "source": "/service/home-loan/", "destination": "/home-loans/", "permanent": true },
+    { "source": "/service/construction-loan", "destination": "/home-loans/", "permanent": true },
+    { "source": "/service/construction-loan/", "destination": "/home-loans/", "permanent": true },
+    { "source": "/service/bridging-loan", "destination": "/home-loans/", "permanent": true },
+    { "source": "/service/bridging-loan/", "destination": "/home-loans/", "permanent": true },
+    { "source": "/service/personal-loan", "destination": "/personal-loans/", "permanent": true },
+    { "source": "/service/personal-loan/", "destination": "/personal-loans/", "permanent": true },
+    { "source": "/service/fixed-rate-personal-loan", "destination": "/personal-loans/", "permanent": true },
+    { "source": "/service/fixed-rate-personal-loan/", "destination": "/personal-loans/", "permanent": true },
+    { "source": "/service/car-loan", "destination": "/vehicle-equipment-finance/", "permanent": true },
+    { "source": "/service/car-loan/", "destination": "/vehicle-equipment-finance/", "permanent": true },
+    { "source": "/service/standard-loan", "destination": "/vehicle-equipment-finance/", "permanent": true },
+    { "source": "/service/standard-loan/", "destination": "/vehicle-equipment-finance/", "permanent": true },
+    { "source": "/service/equipment-loan", "destination": "/vehicle-equipment-finance/", "permanent": true },
+    { "source": "/service/equipment-loan/", "destination": "/vehicle-equipment-finance/", "permanent": true },
+    { "source": "/service/asset-lease", "destination": "/vehicle-equipment-finance/", "permanent": true },
+    { "source": "/service/asset-lease/", "destination": "/vehicle-equipment-finance/", "permanent": true },
+    { "source": "/service/business-loan", "destination": "/business-loans/", "permanent": true },
+    { "source": "/service/business-loan/", "destination": "/business-loans/", "permanent": true },
+    { "source": "/service/business-term-loans", "destination": "/business-loans/", "permanent": true },
+    { "source": "/service/business-term-loans/", "destination": "/business-loans/", "permanent": true },
+    { "source": "/service/business-line-of-credit", "destination": "/business-loans/", "permanent": true },
+    { "source": "/service/business-line-of-credit/", "destination": "/business-loans/", "permanent": true },
+    { "source": "/service/commercial-loan", "destination": "/commercial-loans/", "permanent": true },
+    { "source": "/service/commercial-loan/", "destination": "/commercial-loans/", "permanent": true },
+    { "source": "/service/how-do-i-get-a-commercial-loan", "destination": "/commercial-loans/", "permanent": true },
+    { "source": "/service/how-do-i-get-a-commercial-loan/", "destination": "/commercial-loans/", "permanent": true },
+    { "source": "/service/reason-for-getting-a-commercial-loan", "destination": "/commercial-loans/", "permanent": true },
+    { "source": "/service/reason-for-getting-a-commercial-loan/", "destination": "/commercial-loans/", "permanent": true },
+    { "source": "/service/borrowing-capacity", "destination": "/calculators/", "permanent": true },
+    { "source": "/service/borrowing-capacity/", "destination": "/calculators/", "permanent": true },
+    { "source": "/service/loan-repayment-calculator", "destination": "/calculators/", "permanent": true },
+    { "source": "/service/loan-repayment-calculator/", "destination": "/calculators/", "permanent": true },
+    { "source": "/service/extra-repayment-calculator", "destination": "/calculators/", "permanent": true },
+    { "source": "/service/extra-repayment-calculator/", "destination": "/calculators/", "permanent": true },
+    { "source": "/service/reverse-mortgage-calculator", "destination": "/calculators/", "permanent": true },
+    { "source": "/service/reverse-mortgage-calculator/", "destination": "/calculators/", "permanent": true }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/|images/|robots\\.txt|sitemap\\.xml).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

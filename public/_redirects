@@ -1,0 +1,24 @@
+# Legacy WordPress URL 301 Migration Rules (for Netlify / Cloudflare Pages / static host adapters)
+/about/                                     /about-us/                    301!
+/contact/                                   /contact-us/                  301!
+/services/                                  /home-loans/                  301!
+/service/home-loan/                         /home-loans/                  301!
+/service/construction-loan/                 /home-loans/                  301!
+/service/bridging-loan/                     /home-loans/                  301!
+/service/personal-loan/                     /personal-loans/              301!
+/service/fixed-rate-personal-loan/          /personal-loans/              301!
+/service/car-loan/                          /vehicle-equipment-finance/   301!
+/service/standard-loan/                     /vehicle-equipment-finance/   301!
+/service/equipment-loan/                    /vehicle-equipment-finance/   301!
+/service/asset-lease/                       /vehicle-equipment-finance/   301!
+/service/business-loan/                     /business-loans/              301!
+/service/business-term-loans/               /business-loans/              301!
+/service/business-line-of-credit/           /business-loans/              301!
+/service/commercial-loan/                   /commercial-loans/            301!
+/service/how-do-i-get-a-commercial-loan/    /commercial-loans/            301!
+/service/reason-for-getting-a-commercial-loan/ /commercial-loans/         301!
+/service/borrowing-capacity/                /calculators/                 301!
+/service/loan-repayment-calculator/         /calculators/                 301!
+/service/extra-repayment-calculator/        /calculators/                 301!
+/service/reverse-mortgage-calculator/       /calculators/                 301!
+/*                                          /index.html                   200

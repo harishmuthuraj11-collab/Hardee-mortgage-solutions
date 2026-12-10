@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Exclude verification-pending specialist drafts until confirmed by Hardee Mortgage Solutions
+Disallow: /ndis-finance/
+Disallow: /smsf-property-loans/
+Disallow: /australian-home-loans-for-expats/
+
+Sitemap: https://www.hardee.com.au/sitemap.xml

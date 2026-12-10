@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-obsidian: #05070b;
+    --bg-graphite: #080b11;
+    --bg-graphite-elevated: #0e131d;
+    --accent-blue: #60a5fa;
+    --accent-silver: #9aa4b6;
+    --accent-gold: #dec936;
+    --border-hairline: rgba(255, 255, 255, 0.1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', 'Manrope', system-ui, sans-serif;
+    background-color: #05070b;
+    color: #f4f6fa;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow-label {
+    @apply text-[10.5px] font-medium uppercase tracking-[0.24em] text-[#9AA4B6];
+  }
+
+  .glass-panel {
+    @apply relative border border-white/15 bg-white/[0.03] backdrop-blur-xl;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 18px 40px -20px rgba(0, 0, 0, 0.85);
+  }
+
+  .editorial-panel {
+    @apply relative border border-white/10 bg-gradient-to-b from-[#0E131D]/95 to-[#07090E]/95 transition-all duration-300;
+  }
+
+  .editorial-panel:hover {
+    @apply border-sky-400/40 bg-[#0F1522];
+    box-shadow:
+      0 0 28px -8px rgba(96, 165, 250, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* 4-corner metallic reticle brackets inspired by the reference UI */
+  .corner-frame {
+    position: relative;
+  }
+
+  .corner-frame::before,
+  .corner-frame::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    transition: border-color 0.25s ease, opacity 0.25s ease;
+    z-index: 2;
+  }
+
+  .corner-frame::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid rgba(226, 232, 240, 0.42);
+    border-left: 1px solid rgba(226, 232, 240, 0.42);
+  }
+
+  .corner-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.42);
+    border-right: 1px solid rgba(226, 232, 240, 0.42);
+  }
+
+  .corner-frame:hover::before,
+  .corner-frame:hover::after {
+    border-color: rgba(96, 165, 250, 0.9);
+  }
+
+  .corner-reticle-tr-bl {
+    position: relative;
+  }
+
+  .corner-reticle-tr-bl::before,
+  .corner-reticle-tr-bl::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    transition: border-color 0.25s ease;
+    z-index: 2;
+  }
+
+  .corner-reticle-tr-bl::before {
+    top: -1px;
+    right: -1px;
+    border-top: 1px solid rgba(226, 232, 240, 0.42);
+    border-right: 1px solid rgba(226, 232, 240, 0.42);
+  }
+
+  .corner-reticle-tr-bl::after {
+    bottom: -1px;
+    left: -1px;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.42);
+    border-left: 1px solid rgba(226, 232, 240, 0.42);
+  }
+
+  .corner-reticle-tr-bl:hover::before,
+  .corner-reticle-tr-bl:hover::after {
+    border-color: rgba(96, 165, 250, 0.9);
+  }
+
+  /* Fine precision blueprint grid */
+  .arch-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  /* Subtle electric-blue & cool-white halo for product/property visuals */
+  .rim-glow-blue {
+    background: radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.2) 0%, rgba(226, 232, 240, 0.05) 38%, rgba(5, 7, 11, 0) 72%);
+  }
+}
